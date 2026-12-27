@@ -1,71 +1,83 @@
 1
-00:00:00,000 --> 00:00:08,002
+00:00:00,000 --> 00:00:08,003
 AI assistants often invent references: DOIs that do not exist, mixed-up authors, wrong years.
 
 2
-00:00:08,002 --> 00:00:15,011
+00:00:08,003 --> 00:00:15,008
 Reviewers and students check them by hand, one by one. CiteSentry does it with a team of agents.
 
 3
-00:00:15,011 --> 00:00:22,798
+00:00:15,008 --> 00:00:22,997
 The demo document has 14 references. Some are correct, some have planted mistakes, three are invented.
 
 4
-00:00:22,798 --> 00:00:30,816
+00:00:22,997 --> 00:00:31,010
 This is the live task graph. Each row is a reference, each cell is a task run by one agent.
 
 5
-00:00:30,816 --> 00:00:34,847
+00:00:31,010 --> 00:00:40,249
 On the right are the tool calls to Crossref, OpenAlex, arXiv and DataCite, streamed as they happen.
 
 6
-00:00:34,847 --> 00:00:44,474
-All real API answers. Each reference now has a status: Verified, Mismatch, Not found or Retracted.
+00:00:40,249 --> 00:00:48,288
+When a source is hard to find, an LLM picks the next search. It also compares claims with abstracts.
 
 7
-00:00:44,474 --> 00:00:53,709
-Mismatch: the AlphaFold paper is real, but the year is wrong. The report shows the cited and the correct value.
+00:00:48,288 --> 00:01:04,512
+If a provider asks to slow down, the orchestrator waits and tries again. The run does not fail.
 
 8
-00:00:53,709 --> 00:01:03,726
-Not found: this DOI was never registered, and three indexes have no such title. Every search is listed with a link.
+00:01:04,512 --> 00:01:14,155
+All real API answers. Each reference now has a status: Verified, Mismatch, Not found or Retracted.
 
 9
-00:01:03,726 --> 00:01:11,727
-This one is trickier. The DOI is real, but it belongs to the 1953 article on the structure of DNA.
+00:01:14,155 --> 00:01:22,757
+Mismatch: the AlphaFold paper is real, but the year is wrong. The report shows the cited and the correct value.
 
 10
-00:01:11,727 --> 00:01:21,972
-Retracted: the notice comes from Crossref and Retraction Watch, with its date and a link.
+00:01:22,757 --> 00:01:30,777
+Not found: this DOI was never registered, and three indexes have no such title. Every search is listed with a link.
 
 11
-00:01:21,972 --> 00:01:30,977
-This run used no LLM. The site says so, skips the claim check, and still checks sources, metadata and retractions.
+00:01:30,777 --> 00:01:38,834
+This one is trickier. The DOI is real, but it belongs to the 1953 article on the structure of DNA.
 
 12
-00:01:30,977 --> 00:01:40,205
-The corrected bibliography is ready in APA 7, IEEE and the Ukrainian standard ДСТУ 8302:2015.
+00:01:38,834 --> 00:01:47,259
+Retracted: the notice comes from Crossref and Retraction Watch, with its date and a link.
 
 13
-00:01:40,205 --> 00:01:51,452
-The trace viewer keeps every step: agent, tool, input, output, duration and number of attempts.
+00:01:47,259 --> 00:01:57,575
+Claim check: does the source say what the sentence claims? A positive verdict needs an exact quote from the abstract.
 
 14
-00:01:51,452 --> 00:02:04,467
-The main rule: an LLM never decides whether a source exists. Deterministic code compares API records and sets the status.
+00:01:57,575 --> 00:02:05,622
+CRISPR and phone batteries: the source is real, but it has nothing to do with the claim.
 
 15
-00:02:04,467 --> 00:02:13,478
-If an index is down, the breaker opens and other indexes take over. An outage gives “Not checked”, never “Not found”.
+00:02:05,622 --> 00:02:15,194
+The corrected bibliography is ready in APA 7, IEEE and the Ukrainian standard ДСТУ 8302:2015.
 
 16
-00:02:13,478 --> 00:02:24,490
-Tests cover retry, timeouts, budget, circuit breaker, prompt injection and the exact-quote rule.
+00:02:15,194 --> 00:02:24,655
+The trace viewer keeps every step: agent, tool, input, output, duration and number of attempts.
 
 17
-00:02:24,490 --> 00:02:37,502
-These numbers come from real runs. Raw results and the scripts are in the repository.
+00:02:24,655 --> 00:02:32,159
+The main rule: an LLM never decides whether a source exists. Deterministic code compares API records and sets the status.
 
 18
-00:02:37,502 --> 00:02:45,513
+00:02:32,159 --> 00:02:39,185
+If an index is down, the breaker opens and other indexes take over. An outage gives “Not checked”, never “Not found”.
+
+19
+00:02:39,185 --> 00:02:46,202
+Tests cover retry, timeouts, budget, circuit breaker, prompt injection and the exact-quote rule.
+
+20
+00:02:46,202 --> 00:02:53,738
+These numbers come from real runs. Raw results and the scripts are in the repository.
+
+21
+00:02:53,738 --> 00:02:58,751
 CiteSentry is open source under the MIT license. Thank you for watching.

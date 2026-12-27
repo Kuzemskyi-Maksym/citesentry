@@ -147,11 +147,11 @@ await scene(9, 'The trace viewer keeps every step: agent, tool, input, output, d
   await page.getByTestId('trace').locator('summary').nth(1).click();
 });
 await shot('08-trace');
-await scene(9, 'The main rule: an LLM never decides whether a source exists. Deterministic code compares API records and sets the status.', show(ARCH));
-await scene(8, 'If an index is down, the breaker opens and other indexes take over. An outage gives “Not checked”, never “Not found”.');
-await scene(8, 'Tests cover retry, timeouts, budget, circuit breaker, prompt injection and the exact-quote rule.', show(TESTS));
-await scene(10, 'These numbers come from real runs. Raw results and the scripts are in the repository.', show(EVAL));
-await scene(6, 'CiteSentry is open source under the MIT license. Thank you for watching.', show(LINKS));
+await scene(7.5, 'The main rule: an LLM never decides whether a source exists. Deterministic code compares API records and sets the status.', show(ARCH));
+await scene(7, 'If an index is down, the breaker opens and other indexes take over. An outage gives “Not checked”, never “Not found”.');
+await scene(7, 'Tests cover retry, timeouts, budget, circuit breaker, prompt injection and the exact-quote rule.', show(TESTS));
+await scene(7.5, 'These numbers come from real runs. Raw results and the scripts are in the repository.', show(EVAL));
+await scene(5, 'CiteSentry is open source under the MIT license. Thank you for watching.', show(LINKS));
 cues.at(-1).end = Date.now() - t0;
 const video = page.video();
 await context.close();

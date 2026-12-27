@@ -201,14 +201,14 @@ export function httpTransport(p: ProviderConfig): Transport {
       } catch (error) {
         if (error instanceof ToolError) throw error;
         if (model && signal.reason === 'timeout') rest(p, model);
-        throw new ToolError(`${p.name}: ${signal.aborted ? 'timeout' : 'network error'}`, signal.aborted ? 'timeout' : 'network', true);
+        throw new ToolError(`${p.name}: ${signal.aborted ? 'timeout' : 'network error'}${model ? ` (${model})` : ''}`, signal.aborted ? 'timeout' : 'network', true);
       }
       if (!res.ok) {
         if (res.status >= 500) rest(p, model);
         const after = Number(res.headers.get('retry-after'));
         if (res.status === 429) throw new ToolError(`${p.name}: rate limit`, 'rate_limit', true, after > 0 ? after * 1_000 : undefined);
         // The body may echo the request, so only the status goes to the trace.
-        throw new ToolError(`${p.name}: HTTP ${res.status}`, 'http', res.status >= 500);
+        throw new ToolError(`${p.name}: HTTP ${res.status} (${model})`, 'http', res.status >= 500);
       }
       const body = z
         .object({ choices: z.array(z.object({ message: z.object({ content: z.string().nullish() }) })).min(1), usage: z.object({ total_tokens: z.number().nullish() }).nullish() })

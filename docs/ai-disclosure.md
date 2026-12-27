@@ -10,11 +10,11 @@
 | Provider | Default model | Used for |
 | --- | --- | --- |
 | Groq | `openai/gpt-oss-120b` | Splitting unclear references, choosing the next search, claim check |
-| Google Gemini | `gemini-3.8-flash` | The same tasks if Groq fails, and second opinions |
+| Google Gemini | `gemini-3.8-flash`, then `gemini-3.6-flash`, `gemini-3.5-flash-lite` | The same tasks if Groq fails, and second opinions |
 
 Models are used only if keys are set. They never decide whether a source exists. The published evaluation numbers come from runs without an LLM.
 
-During development the LLM steps were also run on the demo document with a local open model (`qwen3:4b-instruct` in Ollama). That was a check that the steps work, not a measurement of quality. The local model is not part of the product.
+During development the LLM steps were also run on the demo document with a local open model (`qwen3:4b-instruct` in Ollama). That was a check that the steps work, not a measurement of quality. The local model is not part of the product. The same check was made on the live site with `openai/gpt-oss-120b` and `gemini-3.5-flash-lite` (2026-12-27).
 
 ## Checked by me
 
