@@ -1,0 +1,313 @@
+{
+  "checkedAt": "2026-12-26T23:58:15.629Z",
+  "rows": [
+    {
+      "id": "fake-01",
+      "title": "Curriculum distillation of sparse vision transformers for low-power marine drones",
+      "doi": "10.1109/tep.2021.3098817",
+      "doiRegistryStatus": 404,
+      "crossrefStatus": 200,
+      "crossrefClosest": [
+        "A Comprehensive Survey of Transformers for Computer Vision (10.3390/drones7050287)",
+        "Securing UAV Swarms with Vision Transformers: A Byzantine-Robust Federated Learning Framework for Cross-Modal Intrusion Detection (10.3390/drones10020125)",
+        "Sparse then Prune: Toward Efficient Vision Transformers (10.2139/ssrn.4529273)"
+      ],
+      "openalexStatus": 200,
+      "openalexHits": []
+    },
+    {
+      "id": "fake-02",
+      "title": "Gut microbiome signatures predict response to remote cognitive therapy in adolescents: a double-blind trial",
+      "doi": "10.1016/s2589-7500(22)00917-6",
+      "doiRegistryStatus": 404,
+      "crossrefStatus": 200,
+      "crossrefClosest": [
+        "Leveraging host omic-response signatures to identify microbiome metabolizers of drugs in the vaginal and gut microbiome (10.7490/f1000research.1120675.1)",
+        "Healthy subjects gut microbiome modulation by Bacillus coagulans BCP92 (10.1097/md.0000000000050435)",
+        "45P Gut microbiome signatures for exploring the correlation between gut microbiome and immune therapy response using machine learning approach (10.1016/j.iotech.2024.101005)"
+      ],
+      "openalexStatus": 200,
+      "openalexHits": []
+    },
+    {
+      "id": "fake-03",
+      "title": "Provably fair load shedding for serverless graph databases",
+      "doi": null,
+      "doiRegistryStatus": null,
+      "crossrefStatus": 200,
+      "crossrefClosest": [
+        "Graph Databases in Smart City Applications – Using Neo4j and Machine Learning for Energy Load Forecasting 7 (10.1201/9781003183532-7)",
+        "Adaptive machine learning framework for fair and resilient load shedding in smart power distribution networks (10.1016/j.egyr.2026.109337)",
+        "Load Shedding (10.1007/springerreference_63343)"
+      ],
+      "openalexStatus": 200,
+      "openalexHits": []
+    },
+    {
+      "id": "fake-04",
+      "title": "Quantum annealing schedules for municipal snow removal routing",
+      "doi": "10.1016/j.orl.2019.11.932",
+      "doiRegistryStatus": 404,
+      "crossrefStatus": 200,
+      "crossrefClosest": [
+        "Efficient routing of snow removal vehicles (10.33915/etd.4325)",
+        "Faster Annealing Schedules for Quantum Annealing (10.1143/jpsj.76.104001)",
+        "Optimizing Multi-Path Routing in Large-Scale Quantum Networks Using Quantum Annealing (10.1109/southeastcon63549.2026.11476621)"
+      ],
+      "openalexStatus": 200,
+      "openalexHits": []
+    },
+    {
+      "id": "fake-05",
+      "title": "Нейромережеве прогнозування вологості ґрунту за акустичними шумами дощу",
+      "doi": "10.15588/1607-3274-2021-3-77",
+      "doiRegistryStatus": 404,
+      "crossrefStatus": 200,
+      "crossrefClosest": [
+        "НЕЙРОМЕРЕЖЕВЕ ПРОГНОЗУВАННЯ ВЛАСТИВОСТЕЙ ХОЛОДОАГЕНТІВ: ОГЛЯД (10.15673/0453-8307.6/2014.30992)",
+        "Calculation of moisture in various soil layers under corn crops according to the agrohydrometeorological dat (10.32819/019026)",
+        "Ментальна топографія травми (за романом володимира рафєєнка петрикор – запах землі після дощу) (10.24425/slo.2024.150663)"
+      ],
+      "openalexStatus": 200,
+      "openalexHits": []
+    },
+    {
+      "id": "fake-06",
+      "title": "Адаптивне шифрування телеметрії безпілотників на основі хаотичних відображень Лоренца–Кузьміна",
+      "doi": null,
+      "doiRegistryStatus": null,
+      "crossrefStatus": 200,
+      "crossrefClosest": [
+        "Підвищення ефективності управління бізнес-процесами на основі імітаційного моделювання. (10.36910/6775-2524-0560-2020-39-08)",
+        "ДОСЛІДЖЕННЯ МОДИФІКОВАНОГО АВТОГЕНЕРАТОРА ХАОТИЧНИХ КОЛИВАНЬ НА ОСНОВІ ЄМНІСНОЇ ТРИТОЧКИ (10.30748/nitps.2025.58.09)",
+        "АДАПТИВНЕ УПРАВЛІННЯ ЕНЕРГОСПОЖИВАННЯМ РОЗУМНОГО  БУДИНКУ НА ОСНОВІ НЕЙРОННИХ МЕРЕЖ (10.52058/2786-6025-2025-8(49)-1262-1280)"
+      ],
+      "openalexStatus": 200,
+      "openalexHits": []
+    },
+    {
+      "id": "fake-07",
+      "title": "The half-life of trust: Longitudinal evidence from anonymous peer review marketplaces",
+      "doi": null,
+      "doiRegistryStatus": null,
+      "crossrefStatus": 200,
+      "crossrefClosest": [
+        "Transparent Peer Review for 'Collective Action hinders the increase in post-election trust among election losers: Longitudinal evidence from the 2024 UK election' (10.56296/aip00048.pr)",
+        "Peer Review Report For: Attitudes towards transactional data donation and linkage in a longitudinal population study: evidence from the Avon Longitudinal Study of Parents and Children [version 1; peer review: 2 approved] (10.21956/wellcomeopenres.17038.r37264)",
+        "Peer Review Report For: Attitudes towards transactional data donation and linkage in a longitudinal population study: evidence from the Avon Longitudinal Study of Parents and Children [version 1; peer review: 2 approved] (10.21956/wellcomeopenres.17038.r39311)"
+      ],
+      "openalexStatus": 200,
+      "openalexHits": []
+    },
+    {
+      "id": "fake-08",
+      "title": "CRISPR-guided remodelling of coral symbiont thermotolerance under simulated heatwaves",
+      "doi": "10.1038/s44222-023-99871-2",
+      "doiRegistryStatus": 404,
+      "crossrefStatus": 200,
+      "crossrefClosest": [
+        "Symbiont dynamics and coral regulation under changing temperatures (10.1007/s00338-025-02667-0)",
+        "Modeling Symbiont Dynamics and Coral Regulation under Changing Temperatures* (10.1101/2024.04.10.588659)",
+        "Decline in symbiont densities of tropical and subtropical scleractinian corals under ocean acidification (10.1007/s00338-018-1720-z)"
+      ],
+      "openalexStatus": 200,
+      "openalexHits": []
+    },
+    {
+      "id": "fake-09",
+      "title": "Attention is not enough: gated recurrence for million-token legal reasoning",
+      "doi": null,
+      "doiRegistryStatus": null,
+      "crossrefStatus": 200,
+      "crossrefClosest": [
+        "Crisis-Gated Expert Fusion with Attention-Assembled Reasoning for Multi-modal Crisis Event Detection_supp1-3741712.pdf (10.1109/tkde.2026.3741712/mm1)",
+        "EmoChain: Token-Level Gated Multimodal Fusion for Emotion Understanding and Reasoning (10.3390/s26237395)",
+        "When Correct Isn't Enough: Deconstructing Legal Causal Reasoning Capability in Large Language Models (10.2139/ssrn.5774579)"
+      ],
+      "openalexStatus": 200,
+      "openalexHits": []
+    },
+    {
+      "id": "fake-10",
+      "title": "Microplastic aerosols as nucleation sites in urban fog: A five-city chamber study",
+      "doi": "10.5194/auc-31-902-2017",
+      "doiRegistryStatus": 404,
+      "crossrefStatus": 200,
+      "crossrefClosest": [
+        "Use of an Isothermal Haze Chamber for studying the conditions of fog formation (10.1007/3-540-50108-8_1129)",
+        "Argon Nucleation in a Cryogenic Nucleation Pulse Chamber (10.1007/978-1-4020-6475-3_33)",
+        "The flow diffusion nucleation chamber (10.1016/b978-008042030-1/50046-9)"
+      ],
+      "openalexStatus": 200,
+      "openalexHits": []
+    },
+    {
+      "id": "fake-11",
+      "title": "Bayesian audit trails for explainable credit scoring in microfinance",
+      "doi": null,
+      "doiRegistryStatus": null,
+      "crossrefStatus": 200,
+      "crossrefClosest": [
+        "Secure Explainable Audit Trails for Workflows in Agentic AI (10.2139/ssrn.7052021)",
+        "Secure Explainable Audit Trails for Workflows in Agentic AI (10.2139/ssrn.7046079)",
+        "Review of \"Scoring in microfinance: credit risk management tool-Case of Morocco\" (10.14322/publons.r5404509)"
+      ],
+      "openalexStatus": 200,
+      "openalexHits": []
+    },
+    {
+      "id": "fake-12",
+      "title": "Emotion-aware tutoring agents reduce dropout in introductory programming: A randomized trial with 4,120 students",
+      "doi": "10.1016/j.compedu.2022.994699",
+      "doiRegistryStatus": 404,
+      "crossrefStatus": 200,
+      "crossrefClosest": [
+        "An Emotion-Aware Adaptive Intelligent Tutoring System for Personalized Programming Education Using Facial Expression Analysis (10.1109/iccisd69924.2026.11731917)",
+        "Effects of Peer Tutoring and Attitude on Academic Performance of First Year Introductory Programming Students (10.1109/fie.2005.1612175)",
+        "Effects of Peer Tutoring, Attitude and Personality on Academic Performance of First Year Introductory Programming Students (10.1109/fie.2006.322662)"
+      ],
+      "openalexStatus": 200,
+      "openalexHits": []
+    },
+    {
+      "id": "fake-13",
+      "title": "Low-dose metformin and glymphatic clearance after concussion: a pilot study",
+      "doi": null,
+      "doiRegistryStatus": null,
+      "crossrefStatus": 200,
+      "crossrefClosest": [
+        "Non-Invasive 40Hz Transcranial Vibration for Enhanced Glymphatic Clearance: A Pilot Study v1 (10.17504/protocols.io.14egn1rbzv5d/v1)",
+        "Which Is Better? High-Dose Metformin Alone or Combination of Low-Dose Metformin and Linagliptin on Glycemic Variability in Japanese Type 2 Diabetes Patients with Insufficient Glycemic Control with Low-Dose Metformin Alone—A Randomized, Crossover, Pilot Study (10.2337/db18-1134-p)",
+        "Which is better, high‐dose metformin monotherapy or low‐dose metformin/linagliptin combination therapy, in improving glycemic variability in type 2 diabetes patients with insufficient glycemic control despite low‐dose metformin monotherapy? A randomized, cross‐over, continuous glucose monitoring‐based pilot study (10.1111/jdi.12922)"
+      ],
+      "openalexStatus": 200,
+      "openalexHits": []
+    },
+    {
+      "id": "fake-14",
+      "title": "Self-healing perovskite interconnects using ionic peptide hydrogels",
+      "doi": "10.1002/aeni.202100347",
+      "doiRegistryStatus": 404,
+      "crossrefStatus": 200,
+      "crossrefClosest": [
+        "Peptide-/Drug-Directed Self-Assembly of Hybrid Polyurethane Hydrogels for Wound Healing (10.1021/acsami.9b13708.s001)",
+        "Hybrid Self-Assembled Peptide Hydrogels Promote Skin Wound Healing in Diabetic Mice (10.1021/acsapm.3c02665.s001)",
+        "Ultrafast Self-Healing, Reusable, and Conductive Polysaccharide-Based Hydrogels for Sensitive Ionic Sensors (10.1021/acssuschemeng.0c06258.s006)"
+      ],
+      "openalexStatus": 200,
+      "openalexHits": []
+    },
+    {
+      "id": "fake-15",
+      "title": "Medieval guild networks and the diffusion of water-mill technology: A graph-theoretic reconstruction",
+      "doi": null,
+      "doiRegistryStatus": null,
+      "crossrefStatus": 200,
+      "crossrefClosest": [
+        "Game theoretic explainers for graph neural networks (10.70675/c1413713zdd51z40daz96eez9a480f290320)",
+        "Graph Theory (10.2307/j.ctt1287k9b.6)",
+        "Chapter 2. Graph Theory (10.1515/9781400835355-004)"
+      ],
+      "openalexStatus": 200,
+      "openalexHits": []
+    },
+    {
+      "id": "h-fake-01",
+      "title": "Reinforcement learning for adaptive museum lighting under conservation constraints",
+      "doi": "10.1007/s41099-020-00188-7",
+      "doiRegistryStatus": 404,
+      "crossrefStatus": 200,
+      "crossrefClosest": [
+        "Reinforcement Learning Fuzzy Algorithm for Adaptive Cabin Management System With Application for Adaptive Interior Lighting (10.32920/24625128.v1)",
+        "Reinforcement Learning Fuzzy Algorithm for Adaptive Cabin Management System With Application for Adaptive Interior Lighting (10.32920/24625128)",
+        "Learning stormwater control under data constraints using adaptive imitation reinforcement learning (10.1016/j.ecoinf.2026.104201)"
+      ],
+      "openalexStatus": 200,
+      "openalexHits": []
+    },
+    {
+      "id": "h-fake-02",
+      "title": "Latency-aware consensus for satellite edge clusters",
+      "doi": null,
+      "doiRegistryStatus": null,
+      "crossrefStatus": 200,
+      "crossrefClosest": [
+        "Latency-Aware Service Deployment and Peer Offloading: A long-term Optimization Framework for Satellite Edge Computing_supp1-3628384.pdf (10.1109/jiot.2025.3628384/mm1)",
+        "Latency-Aware Edge–Cloud Perception Architecture for Latency-Sensitive Medical Metaverse Applications (10.2139/ssrn.6254021)",
+        "SAI: Latency-Aware Satellite Edge LAM Inference with Looped Transformer (10.1109/icc52391.2025.11161072)"
+      ],
+      "openalexStatus": 200,
+      "openalexHits": []
+    },
+    {
+      "id": "h-fake-03",
+      "title": "Vitamin K2 supplementation and vestibular recovery in older pilots: a crossover trial",
+      "doi": "10.1097/jagm.0000000000000412",
+      "doiRegistryStatus": 404,
+      "crossrefStatus": 200,
+      "crossrefClosest": [
+        "P22-048-23 Effect of Vitamin K2 in the Treatment of Nocturnal Leg Cramps in Older Population: Study Protocol of a Randomized, Double-Blind, Crossover-Controlled Trial (10.1016/j.cdnut.2023.101751)",
+        "Disentangling the effects of vitamin K2 and vitamin D3 in the DANCODE trial (10.1161/comment.20260906.512811)",
+        "Calcium, vitamin D, vitamin K2, and magnesium supplementation and skeletal health (10.1016/j.maturitas.2020.05.020)"
+      ],
+      "openalexStatus": 200,
+      "openalexHits": []
+    },
+    {
+      "id": "h-fake-04",
+      "title": "Когнітивні моделі довіри до банкоматів у малих містах України",
+      "doi": null,
+      "doiRegistryStatus": null,
+      "crossrefStatus": 200,
+      "crossrefClosest": [
+        "Геоінформаційні аспекти планування заходів адаптації до змін клімату в малих містах України (на прикладі м. Острог) (10.31713/mcit.2025.131)",
+        "ПІДХІД ЩОДО ФОРМУВАННЯ ТРАНСПОРТНОЇ МОДЕЛІ СИСТЕМИ ПАСАЖИРСЬКОГО ТРАНСПОРТУ В МАЛИХ МІСТАХ (10.18664/338.47:338.45.v0i55.83395)",
+        "ОСОБЛИВОСТІ ФОРМУВАННЯ АРХІТЕКТУРНО-ПЛАНУВАЛЬНИХ РІШЕНЬ ПАСАЖИРСЬКИХ АВТОСТАНЦІЙ ТА АВТОВОКЗАЛІВ В МАЛИХ МІСТАХ УКРАЇНИ (10.30888/2663-5712.2024-23-00-040)"
+      ],
+      "openalexStatus": 200,
+      "openalexHits": []
+    },
+    {
+      "id": "h-fake-05",
+      "title": "Acoustic fingerprints of failing wind turbine gearboxes: A transfer learning approach",
+      "doi": "10.1016/j.renene.2015.99.031",
+      "doiRegistryStatus": 404,
+      "crossrefStatus": 200,
+      "crossrefClosest": [
+        "Wind energy generation systems (10.3403/30381079)",
+        "Wind energy generation systems (10.3403/30381079u)",
+        "Condition monitoring for planetary journal bearings in wind turbine gearboxes by means of acoustic measurements and machine learning (10.24053/tus-2024-0008)"
+      ],
+      "openalexStatus": 200,
+      "openalexHits": []
+    },
+    {
+      "id": "h-fake-06",
+      "title": "Do language models dream of citations?",
+      "doi": null,
+      "doiRegistryStatus": null,
+      "crossrefStatus": 200,
+      "crossrefClosest": [
+        "Do Large Language Models Link to Incorrect Citations? A PubMed and DOI Benchmark (10.1055/a-2972-4974)",
+        "Do Large Language Models Dream of Sockets? (10.1145/3673422.3674900)",
+        "Do Automated citation recommendation tools encourage questionable citations? Some thoughts on latest tools like Large Language Models and Q&amp;amp;A academic systems (10.59350/szbnd-10604)"
+      ],
+      "openalexStatus": 200,
+      "openalexHits": []
+    },
+    {
+      "id": "h-fake-07",
+      "title": "Метод стиснення сейсмограм на основі фрактальних словників",
+      "doi": null,
+      "doiRegistryStatus": null,
+      "crossrefStatus": 200,
+      "crossrefClosest": [
+        "Метод стиснення зображень на основі багатомасштабного розкладу з підвищеними вагами у вузлах склейки сплайну (10.18372/2073-4751.84.20896)",
+        "МЕТОД СТИСНЕННЯ КЛАСТЕРИЗОВАНИХ ТРАНСФОРМАНТ НА ОСНОВІ БЛОЧНОГО КОДУВАННЯ З ЛОКАЛЬНО-МОНОТОННИМ ВИЗНАЧЕННЯМ ДОВЖИНИ (10.18372/2310-5461.63.18971)",
+        "Аналіз методів стиснення зображень на основі  дискретно - косинусного перетворення (10.18664/ikszt.v24i5.181333)"
+      ],
+      "openalexStatus": 200,
+      "openalexHits": []
+    }
+  ]
+}

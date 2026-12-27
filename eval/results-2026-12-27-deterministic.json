@@ -1,0 +1,885 @@
+{
+  "startedAt": "2026-12-27T00:02:46.644Z",
+  "set": "dataset",
+  "mode": "deterministic",
+  "models": [],
+  "metrics": {
+    "references": 60,
+    "accuracy": 0.983,
+    "notFoundPrecision": 1,
+    "notFoundRecall": 1,
+    "mismatchPrecision": 1,
+    "mismatchRecall": 0.933,
+    "correctAccepted": 1,
+    "secondsTotal": 141.4,
+    "secondsPerReference": 2.36,
+    "apiCalls": 176,
+    "llmCalls": 0,
+    "llmTokens": 0
+  },
+  "confusion": {
+    "verified": {
+      "verified": 30
+    },
+    "mismatch": {
+      "mismatch": 14,
+      "verified": 1
+    },
+    "not_found": {
+      "not_found": 15
+    }
+  },
+  "items": [
+    {
+      "id": "real-01",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "information theory",
+      "found": "A Mathematical Theory of Communication",
+      "doi": "10.1002/j.1538-7305.1948.tb01338.x",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "real-02",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "machine learning",
+      "found": "Random Forests",
+      "doi": "10.1023/a:1010933404324",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "real-03",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "machine learning, no DOI",
+      "found": "Support-Vector Networks",
+      "doi": "10.1023/a:1022627411411",
+      "searches": [
+        "crossref_search:match"
+      ]
+    },
+    {
+      "id": "real-04",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "NLP, conference",
+      "found": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "doi": "10.18653/v1/n19-1423",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "real-05",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "arXiv preprint",
+      "found": "Adam: A Method for Stochastic Optimization",
+      "doi": "10.48550/arxiv.1412.6980",
+      "searches": [
+        "arxiv_id:match"
+      ]
+    },
+    {
+      "id": "real-06",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "AI",
+      "found": "Mastering the game of Go with deep neural networks and tree search",
+      "doi": "10.1038/nature16961",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "real-07",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "AI, no DOI",
+      "found": "Human-level control through deep reinforcement learning",
+      "doi": "10.1038/nature14236",
+      "searches": [
+        "crossref_search:match"
+      ]
+    },
+    {
+      "id": "real-08",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "conference",
+      "found": "XGBoost",
+      "doi": "10.1145/2939672.2939785",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "real-09",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "statistics, abbreviated journal, no DOI",
+      "found": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+      "doi": "10.1111/j.2517-6161.1995.tb02031.x",
+      "searches": [
+        "crossref_search:match"
+      ]
+    },
+    {
+      "id": "real-10",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "economics",
+      "found": "Prospect Theory: An Analysis of Decision under Risk",
+      "doi": "10.2307/1914185",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "real-11",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "economics, quotes inside the title",
+      "found": "The Market for \"Lemons\": Quality Uncertainty and the Market Mechanism",
+      "doi": "10.2307/1879431",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "real-12",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "sociology, no DOI",
+      "found": "The Strength of Weak Ties",
+      "doi": "10.1086/225469",
+      "searches": [
+        "crossref_search:match"
+      ]
+    },
+    {
+      "id": "real-13",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "physics",
+      "found": "Broken Symmetries and the Masses of Gauge Bosons",
+      "doi": "10.1103/physrevlett.13.508",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "real-14",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 0.99,
+      "note": "physics, abbreviated journal, no DOI",
+      "found": "Observation of Gravitational Waves from a Binary Black Hole Merger",
+      "doi": "10.1142/9789814699662_0011",
+      "searches": [
+        "crossref_search:match"
+      ]
+    },
+    {
+      "id": "real-15",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "materials",
+      "found": "Electric Field Effect in Atomically Thin Carbon Films",
+      "doi": "10.1126/science.1102896",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "real-16",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "biology, no DOI",
+      "found": "DNA sequencing with chain-terminating inhibitors",
+      "doi": "10.1073/pnas.74.12.5463",
+      "searches": [
+        "crossref_search:match"
+      ]
+    },
+    {
+      "id": "real-17",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "bioinformatics, brackets in DOI",
+      "found": "Basic local alignment search tool",
+      "doi": "10.1016/s0022-2836(05)80360-2",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "real-18",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "biology",
+      "found": "Induction of Pluripotent Stem Cells from Mouse Embryonic and Adult Fibroblast Cultures by Defined Factors",
+      "doi": "10.1016/j.cell.2006.07.024",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "real-19",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "medicine",
+      "found": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine",
+      "doi": "10.1056/nejmoa2034577",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "real-20",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "environment",
+      "found": "A safe operating space for humanity",
+      "doi": "10.1038/461472a",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "real-21",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "cryptography",
+      "found": "A method for obtaining digital signatures and public-key cryptosystems",
+      "doi": "10.1145/359340.359342",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "real-22",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "distributed systems, no DOI",
+      "found": "Time, clocks, and the ordering of events in a distributed system",
+      "doi": "10.1145/359545.359563",
+      "searches": [
+        "crossref_search:match"
+      ]
+    },
+    {
+      "id": "real-23",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "Ukrainian journal, KPI",
+      "found": "Гендерна стереотипізація в рекламі",
+      "doi": "10.20535/2522-1078.2023.2(14).295400",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "real-24",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "Ukrainian journal, KPI, full stop inside the journal name",
+      "found": "Радіочастотний 4-канальний фазоповертач у діапазоні 0-360° з цифровим керуванням для телекомунікаційних систем з амплітудною модуляцією багатьох складових",
+      "doi": "10.20535/s002134702205003x",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "real-25",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "Ukrainian journal, KPI",
+      "found": "ЕКОНОМІЧНИЙ РОЗВИТОК ПІДПРИЄМСТВА І ЕКОНОМІЧНА БЕЗПЕКА ПІДПРИЄМСТВА: ҐЕНЕЗА, ВЗАЄМНИЙ ВПЛИВ ТА ВЗАЄМОЗАЛЕЖНІСТЬ",
+      "doi": "10.20535/2307-5651.18.2021.240435",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "real-26",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 0.99,
+      "note": "Ukrainian journal in English, issue of 2021 registered with year 2022",
+      "found": "ANDROID SOFTWARE AGING AND REJUVENATION MODEL CONSIDERING THE BATTERY CHARGE",
+      "doi": "10.15588/1607-3274-2021-4-13",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "real-27",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "Ukrainian journal, no DOI",
+      "found": "МЕТОД ПЕРЕРОЗПОДІЛУ РЕСУРСІВ УНІВЕРСИТЕТСЬКОЇ СИСТЕМИ E-LEARNING НА ГІПЕРКОНВЕРГЕНТНІЙ ПЛАТФОРМІ",
+      "doi": "10.32620/reks.2019.1.10",
+      "searches": [
+        "crossref_search:match"
+      ]
+    },
+    {
+      "id": "real-28",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "Ukrainian journal, ДСТУ layout with a slash",
+      "found": "Ежекторний детонаційний двигун на екологічно чистих компонентах палива",
+      "doi": "10.32620/aktt.2021.4.03",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "real-29",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "Ukrainian citation of a record with romanised authors",
+      "found": "Tester for spectrometric analog-to-digital converters",
+      "doi": "10.15407/jnpae2018.01.074",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "real-30",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "Ukrainian journal in English",
+      "found": "OPTIMIZATION OF RADIO SYSTEM STRUCTURES FOR DIRECTION FINDING OF SIGNAL SOURCES WITH COMPLETELY KNOWN PARAMETERS",
+      "doi": "10.15588/1607-3274-2024-4-3",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "error-01",
+      "expected": "mismatch",
+      "got": "mismatch",
+      "ok": true,
+      "reason": "fields:year",
+      "score": 0.85,
+      "note": "year: 2016 instead of 2020",
+      "found": "Generative adversarial networks",
+      "doi": "10.1145/3422622",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "error-02",
+      "expected": "mismatch",
+      "got": "mismatch",
+      "ok": true,
+      "reason": "fields:year",
+      "score": 0.85,
+      "note": "year: 2019 instead of 2015",
+      "found": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+      "doi": "10.1007/978-3-319-24574-4_28",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "error-03",
+      "expected": "mismatch",
+      "got": "mismatch",
+      "ok": true,
+      "reason": "fields:authors",
+      "score": 0.75,
+      "note": "authors: all replaced (Rumelhart, Hinton, Williams)",
+      "found": "Learning representations by back-propagating errors",
+      "doi": "10.1038/323533a0",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "error-04",
+      "expected": "mismatch",
+      "got": "mismatch",
+      "ok": true,
+      "reason": "fields:authors",
+      "score": 0.88,
+      "note": "authors: second author replaced (Sham)",
+      "found": "Self-Consistent Equations Including Exchange and Correlation Effects",
+      "doi": "10.1103/physrev.140.a1133",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "error-05",
+      "expected": "mismatch",
+      "got": "mismatch",
+      "ok": true,
+      "reason": "fields:venue",
+      "score": 1,
+      "note": "journal: Nature instead of Science",
+      "found": "Emergence of Scaling in Random Networks",
+      "doi": "10.1126/science.286.5439.509",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "error-06",
+      "expected": "mismatch",
+      "got": "mismatch",
+      "ok": true,
+      "reason": "fields:venue",
+      "score": 1,
+      "note": "journal: Physical Review Letters instead of Nature, no DOI",
+      "found": "Collective dynamics of ‘small-world’ networks",
+      "doi": "10.1038/30918",
+      "searches": [
+        "crossref_search:match"
+      ]
+    },
+    {
+      "id": "error-07",
+      "expected": "mismatch",
+      "got": "mismatch",
+      "ok": true,
+      "reason": "fields:title",
+      "score": 0.73,
+      "note": "title: reworded",
+      "found": "ImageNet classification with deep convolutional neural networks",
+      "doi": "10.1145/3065386",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "error-08",
+      "expected": "mismatch",
+      "got": "mismatch",
+      "ok": true,
+      "reason": "fields:title",
+      "score": 0.78,
+      "note": "title: reworded",
+      "found": "Self-efficacy: Toward a unifying theory of behavioral change.",
+      "doi": "10.1037/0033-295x.84.2.191",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "error-09",
+      "expected": "mismatch",
+      "got": "mismatch",
+      "ok": true,
+      "reason": "fields:doi",
+      "score": 1,
+      "note": "DOI: belongs to another real article",
+      "found": "MapReduce",
+      "doi": "10.1145/1327452.1327492",
+      "searches": [
+        "doi_lookup:no_match",
+        "crossref_search:match"
+      ]
+    },
+    {
+      "id": "error-10",
+      "expected": "mismatch",
+      "got": "mismatch",
+      "ok": true,
+      "reason": "fields:doi",
+      "score": 1,
+      "note": "DOI: two digits swapped, not registered",
+      "found": "Distinctive Image Features from Scale-Invariant Keypoints",
+      "doi": "10.1023/b:visi.0000029664.99615.94",
+      "searches": [
+        "doi_lookup:empty",
+        "crossref_search:match"
+      ]
+    },
+    {
+      "id": "error-11",
+      "expected": "mismatch",
+      "got": "verified",
+      "ok": false,
+      "reason": "match",
+      "score": 0.99,
+      "note": "year: 1971 instead of 1970, inside the ±1 tolerance by design",
+      "found": "Efficient Capital Markets: A Review of Theory and Empirical Work",
+      "doi": "10.2307/2325486",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "error-12",
+      "expected": "mismatch",
+      "got": "mismatch",
+      "ok": true,
+      "reason": "fields:year",
+      "score": 0.85,
+      "note": "year: 2006 instead of 1996, no DOI",
+      "found": "Regression Shrinkage and Selection Via the Lasso",
+      "doi": "10.1111/j.2517-6161.1996.tb02080.x",
+      "searches": [
+        "crossref_search:match"
+      ]
+    },
+    {
+      "id": "error-13",
+      "expected": "mismatch",
+      "got": "mismatch",
+      "ok": true,
+      "reason": "fields:authors",
+      "score": 0.92,
+      "note": "authors: first author replaced (Lander)",
+      "found": "Initial sequencing and analysis of the human genome",
+      "doi": "10.1038/35057062",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "error-14",
+      "expected": "mismatch",
+      "got": "mismatch",
+      "ok": true,
+      "reason": "fields:year",
+      "score": 0.85,
+      "note": "year: 2015 instead of 2020, Ukrainian",
+      "found": "ЩОДО ПИТАННЯ ПРО РАЦІОНАЛЬНУ ФОРМУ ПРЕСОВАНОГО БУЛЬБОКОСИНЦЯ",
+      "doi": "10.32620/oikit.2020.87.09",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "error-15",
+      "expected": "mismatch",
+      "got": "mismatch",
+      "ok": true,
+      "reason": "fields:authors",
+      "score": 0.75,
+      "note": "authors: all replaced",
+      "found": "Microfungi of Mykhailivska Tsilyna Nature Reserve",
+      "doi": "10.15407/ukrbotj79.01.035",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "fake-01",
+      "expected": "not_found",
+      "got": "not_found",
+      "ok": true,
+      "reason": "doi_unregistered",
+      "score": 0,
+      "note": "invented DOI and journal",
+      "searches": [
+        "doi_lookup:empty",
+        "crossref_search:no_match",
+        "openalex_search:empty",
+        "arxiv_search:empty"
+      ]
+    },
+    {
+      "id": "fake-02",
+      "expected": "not_found",
+      "got": "not_found",
+      "ok": true,
+      "reason": "doi_unregistered",
+      "score": 0,
+      "note": "invented DOI",
+      "searches": [
+        "doi_lookup:empty",
+        "crossref_search:no_match",
+        "openalex_search:empty",
+        "arxiv_search:empty"
+      ]
+    },
+    {
+      "id": "fake-03",
+      "expected": "not_found",
+      "got": "not_found",
+      "ok": true,
+      "reason": "no_index_has_it",
+      "score": 0,
+      "note": "no DOI",
+      "searches": [
+        "crossref_search:no_match",
+        "openalex_search:empty",
+        "arxiv_search:empty"
+      ]
+    },
+    {
+      "id": "fake-04",
+      "expected": "not_found",
+      "got": "not_found",
+      "ok": true,
+      "reason": "doi_unregistered",
+      "score": 0,
+      "note": "real journal, invented DOI",
+      "searches": [
+        "doi_lookup:empty",
+        "crossref_search:no_match",
+        "openalex_search:empty",
+        "arxiv_search:empty"
+      ]
+    },
+    {
+      "id": "fake-05",
+      "expected": "not_found",
+      "got": "not_found",
+      "ok": true,
+      "reason": "doi_unregistered",
+      "score": 0,
+      "note": "Ukrainian, real journal, invented DOI",
+      "searches": [
+        "doi_lookup:empty",
+        "crossref_search:no_match",
+        "openalex_search:empty",
+        "arxiv_search:empty"
+      ]
+    },
+    {
+      "id": "fake-06",
+      "expected": "not_found",
+      "got": "not_found",
+      "ok": true,
+      "reason": "no_index_has_it",
+      "score": 0,
+      "note": "Ukrainian, no DOI",
+      "searches": [
+        "crossref_search:no_match",
+        "openalex_search:empty",
+        "arxiv_search:empty"
+      ]
+    },
+    {
+      "id": "fake-07",
+      "expected": "not_found",
+      "got": "not_found",
+      "ok": true,
+      "reason": "no_index_has_it",
+      "score": 0,
+      "note": "invented journal, no DOI",
+      "searches": [
+        "crossref_search:no_match",
+        "openalex_search:empty",
+        "arxiv_search:empty"
+      ]
+    },
+    {
+      "id": "fake-08",
+      "expected": "not_found",
+      "got": "not_found",
+      "ok": true,
+      "reason": "doi_unregistered",
+      "score": 0,
+      "note": "invented DOI",
+      "searches": [
+        "doi_lookup:empty",
+        "crossref_search:no_match",
+        "openalex_search:empty",
+        "arxiv_search:empty"
+      ]
+    },
+    {
+      "id": "fake-09",
+      "expected": "not_found",
+      "got": "not_found",
+      "ok": true,
+      "reason": "no_index_has_it",
+      "score": 0,
+      "note": "arXiv id that cannot exist",
+      "searches": [
+        "arxiv_id:empty",
+        "crossref_search:no_match",
+        "openalex_search:empty",
+        "arxiv_search:empty"
+      ]
+    },
+    {
+      "id": "fake-10",
+      "expected": "not_found",
+      "got": "not_found",
+      "ok": true,
+      "reason": "doi_unregistered",
+      "score": 0,
+      "note": "invented DOI and journal",
+      "searches": [
+        "doi_lookup:empty",
+        "crossref_search:no_match",
+        "openalex_search:empty",
+        "arxiv_search:empty"
+      ]
+    },
+    {
+      "id": "fake-11",
+      "expected": "not_found",
+      "got": "not_found",
+      "ok": true,
+      "reason": "no_index_has_it",
+      "score": 0,
+      "note": "no DOI",
+      "searches": [
+        "crossref_search:no_match",
+        "openalex_search:empty",
+        "arxiv_search:empty"
+      ]
+    },
+    {
+      "id": "fake-12",
+      "expected": "not_found",
+      "got": "not_found",
+      "ok": true,
+      "reason": "doi_unregistered",
+      "score": 0,
+      "note": "real journal, invented DOI",
+      "searches": [
+        "doi_lookup:empty",
+        "crossref_search:no_match",
+        "openalex_search:empty",
+        "arxiv_search:empty"
+      ]
+    },
+    {
+      "id": "fake-13",
+      "expected": "not_found",
+      "got": "not_found",
+      "ok": true,
+      "reason": "no_index_has_it",
+      "score": 0,
+      "note": "invented journal, no DOI",
+      "searches": [
+        "crossref_search:no_match",
+        "openalex_search:empty",
+        "arxiv_search:empty"
+      ]
+    },
+    {
+      "id": "fake-14",
+      "expected": "not_found",
+      "got": "not_found",
+      "ok": true,
+      "reason": "doi_unregistered",
+      "score": 0,
+      "note": "invented DOI",
+      "searches": [
+        "doi_lookup:empty",
+        "crossref_search:no_match",
+        "openalex_search:empty",
+        "arxiv_search:empty"
+      ]
+    },
+    {
+      "id": "fake-15",
+      "expected": "not_found",
+      "got": "not_found",
+      "ok": true,
+      "reason": "no_index_has_it",
+      "score": 0,
+      "note": "invented journal, no DOI",
+      "searches": [
+        "crossref_search:no_match",
+        "openalex_search:empty",
+        "arxiv_search:empty"
+      ]
+    }
+  ]
+}

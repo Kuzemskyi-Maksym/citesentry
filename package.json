@@ -1,0 +1,54 @@
+{
+  "name": "citesentry",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Maksym Kuzemskyi",
+  "description": "Multi-agent reference checker: existence, metadata, retractions and claim support, with evidence for every verdict.",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "tsx scripts/check.ts",
+    "eval": "tsx eval/run.ts",
+    "models": "tsx scripts/models.ts",
+    "fixtures:record": "tsx scripts/record-fixtures.ts"
+  },
+  "dependencies": {
+    "@citation-js/core": "^0.9.0",
+    "@citation-js/plugin-csl": "^0.9.0",
+    "@retorquere/bibtex-parser": "^16.0.1",
+    "fast-xml-parser": "^5.12.2",
+    "lru-cache": "^11.6.8",
+    "mammoth": "^1.13.1",
+    "next": "^15.5.31",
+    "p-limit": "^7.3.3",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "docx": "^9.21.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.31",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

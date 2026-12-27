@@ -1,0 +1,373 @@
+{
+  "startedAt": "2026-12-27T00:05:17.418Z",
+  "set": "holdout",
+  "mode": "deterministic",
+  "models": [],
+  "metrics": {
+    "references": 24,
+    "accuracy": 1,
+    "notFoundPrecision": 1,
+    "notFoundRecall": 1,
+    "mismatchPrecision": 1,
+    "mismatchRecall": 1,
+    "correctAccepted": 1,
+    "secondsTotal": 70.4,
+    "secondsPerReference": 2.93,
+    "apiCalls": 68,
+    "llmCalls": 0,
+    "llmTokens": 0
+  },
+  "confusion": {
+    "verified": {
+      "verified": 10
+    },
+    "mismatch": {
+      "mismatch": 7
+    },
+    "not_found": {
+      "not_found": 7
+    }
+  },
+  "items": [
+    {
+      "id": "h-real-01",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 0.99,
+      "note": "Roman volume number",
+      "found": "I.—COMPUTING MACHINERY AND INTELLIGENCE",
+      "doi": "10.1093/mind/lix.236.433",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "h-real-02",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "algorithms",
+      "found": "A note on two problems in connexion with graphs",
+      "doi": "10.1007/bf01386390",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "h-real-03",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "psychology, abbreviated journal",
+      "found": "The perceptron: A probabilistic model for information storage and organization in the brain.",
+      "doi": "10.1037/h0042519",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "h-real-04",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "no DOI",
+      "found": "The anatomy of a large-scale hypertextual Web search engine",
+      "doi": "10.1016/s0169-7552(98)00110-x",
+      "searches": [
+        "crossref_search:match"
+      ]
+    },
+    {
+      "id": "h-real-05",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "conference",
+      "found": "Going deeper with convolutions",
+      "doi": "10.1109/cvpr.2015.7298594",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "h-real-06",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "scientometrics",
+      "found": "An index to quantify an individual's scientific research output",
+      "doi": "10.1073/pnas.0507655102",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "h-real-07",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "statistics, no DOI",
+      "found": "A Coefficient of Agreement for Nominal Scales",
+      "doi": "10.1177/001316446002000104",
+      "searches": [
+        "crossref_search:match"
+      ]
+    },
+    {
+      "id": "h-real-08",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "medicine",
+      "found": "Why Most Published Research Findings Are False",
+      "doi": "10.1371/journal.pmed.0020124",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "h-real-09",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 0.99,
+      "note": "Ukrainian journal",
+      "found": "ДО ПИТАННЯ ОЦІНКИ ЕФЕКТИВНОСТІ ДІЯЛЬНОСТІ ПРАВООХОРОННИХ ОРГАНІВ НА ПІДСТАВІ ОФІЦІЙНОЇ СТАТИСТИКИ У СФЕРІ ЗАБЕЗПЕЧЕННЯ ГРОМАДСЬКОЇ БЕЗПЕКИ",
+      "doi": "10.32620/pls.2022.1.09",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "h-real-10",
+      "expected": "verified",
+      "got": "verified",
+      "ok": true,
+      "reason": "match",
+      "score": 1,
+      "note": "Ukrainian journal in English, no DOI",
+      "found": "Disposal of the Dead in Recently Abandoned Settlement Areas — an Evidence of the Siege of Olbia Pontica by Zopyrion?",
+      "doi": "10.15407/arheologia2024.01.025",
+      "searches": [
+        "crossref_search:match"
+      ]
+    },
+    {
+      "id": "h-error-01",
+      "expected": "mismatch",
+      "got": "mismatch",
+      "ok": true,
+      "reason": "fields:year",
+      "score": 0.85,
+      "note": "year: 1963 instead of 1953",
+      "found": "Equation of State Calculations by Fast Computing Machines",
+      "doi": "10.1063/1.1699114",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "h-error-02",
+      "expected": "mismatch",
+      "got": "mismatch",
+      "ok": true,
+      "reason": "fields:authors",
+      "score": 0.75,
+      "note": "author replaced (Otsu)",
+      "found": "A Threshold Selection Method from Gray-Level Histograms",
+      "doi": "10.1109/tsmc.1979.4310076",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "h-error-03",
+      "expected": "mismatch",
+      "got": "mismatch",
+      "ok": true,
+      "reason": "fields:venue",
+      "score": 1,
+      "note": "journal: Communications of the ACM instead of IEEE Transactions on Information Theory",
+      "found": "New directions in cryptography",
+      "doi": "10.1109/tit.1976.1055638",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "h-error-04",
+      "expected": "mismatch",
+      "got": "mismatch",
+      "ok": true,
+      "reason": "fields:year",
+      "score": 0.85,
+      "note": "year: 1975 instead of 1965",
+      "found": "Fuzzy sets",
+      "doi": "10.1016/s0019-9958(65)90241-x",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "h-error-05",
+      "expected": "mismatch",
+      "got": "mismatch",
+      "ok": true,
+      "reason": "fields:title",
+      "score": 0.71,
+      "note": "title: reworded",
+      "found": "Neural networks and physical systems with emergent collective computational abilities.",
+      "doi": "10.1073/pnas.79.8.2554",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "h-error-06",
+      "expected": "mismatch",
+      "got": "mismatch",
+      "ok": true,
+      "reason": "fields:doi",
+      "score": 1,
+      "note": "DOI: belongs to another real article",
+      "found": "A vector space model for automatic indexing",
+      "doi": "10.1145/361219.361220",
+      "searches": [
+        "doi_lookup:no_match",
+        "crossref_search:match"
+      ]
+    },
+    {
+      "id": "h-error-07",
+      "expected": "mismatch",
+      "got": "mismatch",
+      "ok": true,
+      "reason": "fields:authors",
+      "score": 0.74,
+      "note": "authors: all replaced",
+      "found": "DETERMINATION OF ENERGY PARAMETERS OF Ni+Al2O3 POWDER PARTICLES IN A SUPERSONIC NOZZLE DURING COLD GAS-DYNAMIC SPRAYING USING THE ANALYTICAL METHOD",
+      "doi": "10.15588/1607-6885-2022-2-11",
+      "searches": [
+        "doi_lookup:match"
+      ]
+    },
+    {
+      "id": "h-fake-01",
+      "expected": "not_found",
+      "got": "not_found",
+      "ok": true,
+      "reason": "doi_unregistered",
+      "score": 0,
+      "note": "invented DOI and journal",
+      "searches": [
+        "doi_lookup:empty",
+        "crossref_search:no_match",
+        "openalex_search:empty",
+        "arxiv_search:empty"
+      ]
+    },
+    {
+      "id": "h-fake-02",
+      "expected": "not_found",
+      "got": "not_found",
+      "ok": true,
+      "reason": "no_index_has_it",
+      "score": 0,
+      "note": "no DOI",
+      "searches": [
+        "crossref_search:no_match",
+        "openalex_search:empty",
+        "arxiv_search:empty"
+      ]
+    },
+    {
+      "id": "h-fake-03",
+      "expected": "not_found",
+      "got": "not_found",
+      "ok": true,
+      "reason": "doi_unregistered",
+      "score": 0,
+      "note": "invented DOI and journal",
+      "searches": [
+        "doi_lookup:empty",
+        "crossref_search:no_match",
+        "openalex_search:empty",
+        "arxiv_search:empty"
+      ]
+    },
+    {
+      "id": "h-fake-04",
+      "expected": "not_found",
+      "got": "not_found",
+      "ok": true,
+      "reason": "no_index_has_it",
+      "score": 0,
+      "note": "Ukrainian, no DOI",
+      "searches": [
+        "crossref_search:no_match",
+        "openalex_search:empty",
+        "arxiv_search:empty"
+      ]
+    },
+    {
+      "id": "h-fake-05",
+      "expected": "not_found",
+      "got": "not_found",
+      "ok": true,
+      "reason": "doi_unregistered",
+      "score": 0,
+      "note": "real journal, invented DOI",
+      "searches": [
+        "doi_lookup:empty",
+        "crossref_search:no_match",
+        "openalex_search:empty",
+        "arxiv_search:empty"
+      ]
+    },
+    {
+      "id": "h-fake-06",
+      "expected": "not_found",
+      "got": "not_found",
+      "ok": true,
+      "reason": "no_index_has_it",
+      "score": 0,
+      "note": "invented journal, no DOI",
+      "searches": [
+        "crossref_search:no_match",
+        "openalex_search:empty",
+        "arxiv_search:empty"
+      ]
+    },
+    {
+      "id": "h-fake-07",
+      "expected": "not_found",
+      "got": "not_found",
+      "ok": true,
+      "reason": "no_index_has_it",
+      "score": 0,
+      "note": "Ukrainian, no DOI",
+      "searches": [
+        "crossref_search:no_match",
+        "openalex_search:empty",
+        "arxiv_search:empty"
+      ]
+    }
+  ]
+}

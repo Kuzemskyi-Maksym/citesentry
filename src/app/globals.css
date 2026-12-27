@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-rule: var(--rule);
+  --color-blue: var(--blue);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-void: var(--void);
+  --font-sans: var(--font-onest), system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #14161c);
+  --sheet: light-dark(#f3f4f7, #1d2029);
+  --ink: light-dark(#15171e, #eceef4);
+  --soft: light-dark(#565b6b, #a2a8ba);
+  --rule: light-dark(#d9dce4, #343947);
+  --blue: light-dark(#1d3fd1, #8ea6ff);
+  --field: light-dark(#1d3fd1, #1a2f94);
+  --ok: light-dark(#0b7040, #5fd19a);
+  --warn: light-dark(#935300, #f3b659);
+  --bad: light-dark(#c01f2e, #ff8b8f);
+  --void: light-dark(#6b2aa8, #cb9cff);
+}
+
+* { min-width: 0; }
+body { background: var(--paper); color: var(--ink); overflow-x: clip; }
+button, select, summary { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.on-field :focus-visible { outline-color: #fff; }
+
+.wrap { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: max(4vw, 16px); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 6px; font-weight: 600; }
+.btn-line { border: 1px solid var(--rule); background: var(--paper); }
+.btn-line:hover { border-color: var(--ink); }
+
+.st-verified { color: var(--ok); }
+.st-mismatch { color: var(--warn); }
+.st-not_found { color: var(--bad); }
+.st-retracted { color: var(--void); }
+.st-unchecked { color: var(--soft); }
+
+/* Proofreader's marks: the cited text itself shows the verdict. */
+.cite-not_found { text-decoration: line-through; text-decoration-color: var(--bad); text-decoration-thickness: 1.5px; }
+.cite-retracted { text-decoration: line-through double; text-decoration-color: var(--void); }
+
+.cell { height: 14px; border-radius: 3px; border: 1px solid var(--rule); background: transparent; }
+.cell-run { background: var(--blue); border-color: var(--blue); animation: beat 0.9s ease-in-out infinite alternate; }
+.cell-ok { background: var(--ok); border-color: var(--ok); }
+.cell-fallback { background: var(--warn); border-color: var(--warn); }
+.cell-error { background: var(--bad); border-color: var(--bad); }
+.cell-skipped { background: var(--rule); }
+.cell-none { border-style: dashed; opacity: 0.5; }
+@keyframes beat { from { opacity: 0.45; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cell-run { animation: none; } }
