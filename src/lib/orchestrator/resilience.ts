@@ -57,6 +57,8 @@ export async function withTimeout<T>(fn: (signal: AbortSignal) => Promise<T>, ms
 
 export interface RetryOptions {
   maxAttempts: number;
+  /** Attempts for a rate limit. The provider is healthy then and says how long to wait. Default: maxAttempts. */
+  rateLimitAttempts?: number;
   baseMs?: number;
   maxMs?: number;
   signal?: AbortSignal;
@@ -71,7 +73,8 @@ export async function withRetry<T>(fn: (attempt: number) => Promise<T>, o: Retry
     try {
       return await fn(attempt);
     } catch (error) {
-      if (attempt >= o.maxAttempts || !isRetryable(error)) throw error;
+      const limited = error instanceof ToolError && error.kind === 'rate_limit';
+      if (attempt >= (limited ? (o.rateLimitAttempts ?? o.maxAttempts) : o.maxAttempts) || !isRetryable(error)) throw error;
       const hinted = (error as ToolError).retryAfterMs;
       // Waiting longer than maxMs would block the run, so let the caller fall back instead.
       if (hinted !== undefined && hinted > maxMs) throw error;
@@ -157,6 +160,11 @@ export class RateLimiter {
   adapt(minGapMs: number, concurrency: number) {
     this.minGapMs = minGapMs;
     this.concurrency = Math.max(1, concurrency);
+  }
+
+  /** Holds back all later starts, so that one 429 does not cost every waiting call an attempt. */
+  pause(ms: number) {
+    this.nextStart = Math.max(this.nextStart, Date.now() + ms);
   }
 
   async run<T>(fn: () => Promise<T>, signal?: AbortSignal, gapMs = this.minGapMs): Promise<T> {

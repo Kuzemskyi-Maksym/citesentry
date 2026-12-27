@@ -27,6 +27,14 @@ describe('structured output', () => {
   it('throws after a failed repair, so that the agent can fall back', async () => {
     await expect(ask(client([fakeLlm(() => 'no idea')]))).rejects.toThrow(/Invalid model output/);
   });
+  it('waits out a rate limit instead of failing after the usual two attempts', async () => {
+    const model = fakeLlm((_, n) => (n <= 3 ? new ToolError('429', 'rate_limit', true, 5) : '{"answer": 4}'));
+    expect((await ask(client([model]))).data).toEqual({ answer: 4 });
+    expect(model.seen).toHaveLength(4);
+    const broken = fakeLlm(() => new ToolError('HTTP 503', 'http', true));
+    await expect(ask(client([broken]))).rejects.toThrow('503');
+    expect(broken.seen).toHaveLength(2);
+  });
   it('stops at the budget', async () => {
     const llm = client([fakeLlm(() => '{"answer": 1}')], new Budget(1, 10_000));
     await ask(llm);

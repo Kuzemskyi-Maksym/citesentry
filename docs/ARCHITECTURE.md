@@ -66,6 +66,7 @@ The LLM client calls `GET /models` of a provider and takes the first model from 
 | Problem | Reaction |
 | --- | --- |
 | Timeout, network error, 5xx, 429 | Up to 3 attempts, exponential backoff with jitter. `Retry-After` is respected; if it is too long, the step falls back at once |
+| 429 from a model provider | All waiting calls to that provider pause for the announced time, up to 5 attempts, then the other provider |
 | Four failures in a row | The circuit breaker of that index opens for 20 s, then lets one probe through |
 | OpenAlex quota used up | The breaker opens at once |
 | Wrong JSON from a model | One repair prompt with the schema error, then the other provider, then the deterministic fallback |

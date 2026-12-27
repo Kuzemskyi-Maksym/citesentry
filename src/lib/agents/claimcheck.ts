@@ -14,7 +14,7 @@ const SYSTEM =
   'supports: the abstract states what the sentence claims about this source. partially: it covers only a part of the claim, or a weaker or different version of it. ' +
   'unrelated: the abstract is about another topic or contradicts the claim. insufficient: the abstract is on topic but does not let you decide. ' +
   'If the sentence cites several sources, judge only the part that this source could support. ' +
-  'For supports and partially you must copy one passage from the abstract word for word as the quote. Never use knowledge from outside the abstract.';
+  'For supports and partially you must copy one continuous passage from the abstract word for word as the quote, without "..." and without skipping words. Never use knowledge from outside the abstract.';
 
 const canon = (s: string) => s.replace(/[“”„«»]/g, '"').replace(/[‘’ʼ]/g, "'").replace(/[‐-―−]/g, '-').replace(/\u00a0/g, ' ').toLowerCase();
 

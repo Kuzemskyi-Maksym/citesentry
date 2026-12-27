@@ -131,15 +131,20 @@ export class LlmClient {
     const event = { type: 'llm_call' as const, agent: req.agent, taskId: req.taskId, refId: req.refId, tool: transport.name, input: round === 1 ? req.data : 'repair prompt' };
     let limiter = limiters.get(transport.name);
     if (!limiter) limiters.set(transport.name, (limiter = new RateLimiter(this.o.gapMs ?? 250, 3)));
+    const maxMs = 15_000;
     try {
       const answer = await this.breakers.get(transport.name)!.run(() =>
         withRetry(
           (attempt) => {
             attempts = attempt;
             this.budget.take();
-            return limiter.run(() => withTimeout((signal) => transport.complete(messages, signal), this.o.timeoutMs ?? 25_000, req.signal), req.signal);
+            return limiter.run(() => withTimeout((signal) => transport.complete(messages, signal), this.o.timeoutMs ?? 25_000, req.signal), req.signal).catch((error: unknown) => {
+              // A longer pause means a daily quota: this call moves on to the next provider instead of waiting.
+              if (error instanceof ToolError && error.retryAfterMs && error.retryAfterMs <= maxMs) limiter.pause(error.retryAfterMs);
+              throw error;
+            });
           },
-          { maxAttempts: 2, baseMs: this.o.retryBaseMs ?? 800, maxMs: 10_000, signal: req.signal },
+          { maxAttempts: 2, rateLimitAttempts: 5, baseMs: this.o.retryBaseMs ?? 800, maxMs, signal: req.signal },
         ),
       );
       this.budget.addTokens(answer.tokens);

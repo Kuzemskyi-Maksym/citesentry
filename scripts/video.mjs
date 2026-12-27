@@ -104,18 +104,21 @@ await scene(6, 'The demo document has 14 references. Some are correct, some have
 await page.waitForTimeout(1500);
 await shot('02-live-trace');
 await scene(8, 'This is the live task graph. Each row is a reference, each cell is a task run by one agent.');
-await scene(4, 'On the right are the tool calls to Crossref, OpenAlex, arXiv and DataCite, streamed as they happen.', async () => {
+await scene(8, 'On the right are the tool calls to Crossref, OpenAlex, arXiv and DataCite, streamed as they happen.');
+const usesLlm = (await (await fetch(`${URL_LIVE}/api/status`)).json()).llm.length > 0;
+if (usesLlm) await scene(8, 'When a source is hard to find, an LLM picks the next search. It also compares claims with abstracts.');
+await scene(3, 'If a provider asks to slow down, the orchestrator waits and tries again. The run does not fail.', async () => {
   await page.getByTestId('stats').waitFor({ timeout: 150_000 });
 });
 const hasClaims = (await page.getByTestId('claims').count()) > 0;
-await scene(9, 'All real API answers. Each reference now has a status: Verified, Mismatch, Not found or Retracted.', () => top('[data-testid="results"]'));
+await scene(8, 'All real API answers. Each reference now has a status: Verified, Mismatch, Not found or Retracted.', () => top('[data-testid="results"]'));
 await page.waitForTimeout(300);
 await shot('03-results');
-await scene(9, 'Mismatch: the AlphaFold paper is real, but the year is wrong. The report shows the cited and the correct value.', () => openRef('4'));
+await scene(8, 'Mismatch: the AlphaFold paper is real, but the year is wrong. The report shows the cited and the correct value.', () => openRef('4'));
 await shot('04-mismatch');
-await scene(10, 'Not found: this DOI was never registered, and three indexes have no such title. Every search is listed with a link.', () => openRef('6'));
+await scene(8, 'Not found: this DOI was never registered, and three indexes have no such title. Every search is listed with a link.', () => openRef('6'));
 await scene(8, 'This one is trickier. The DOI is real, but it belongs to the 1953 article on the structure of DNA.', () => openRef('8'));
-await scene(10, 'Retracted: the notice comes from Crossref and Retraction Watch, with its date and a link.', () => openRef('9'));
+await scene(8, 'Retracted: the notice comes from Crossref and Retraction Watch, with its date and a link.', () => openRef('9'));
 await shot('05-retracted');
 if (hasClaims) {
   await scene(10, 'Claim check: does the source say what the sentence claims? A positive verdict needs an exact quote from the abstract.', async () => {
@@ -124,7 +127,7 @@ if (hasClaims) {
     await page.waitForTimeout(800);
   });
   await shot('06-claim-check');
-  await scene(9, 'CRISPR and phone batteries: the source is real, but it has nothing to do with the claim.', async () => {
+  await scene(8, 'CRISPR and phone batteries: the source is real, but it has nothing to do with the claim.', async () => {
     await openRef('12');
     await top('[data-label="12"] [data-testid="claims"]');
   });
@@ -137,18 +140,18 @@ await scene(9, 'The corrected bibliography is ready in APA 7, IEEE and the Ukrai
   await page.getByRole('button', { name: /ДСТУ/ }).click();
 });
 await shot('07-export');
-await scene(11, 'The trace viewer keeps every step: agent, tool, input, output, duration and number of attempts.', async () => {
+await scene(9, 'The trace viewer keeps every step: agent, tool, input, output, duration and number of attempts.', async () => {
   await page.locator('#trace-agent').selectOption('resolver');
   await top('[data-testid="trace"]');
   await page.waitForTimeout(1200);
   await page.getByTestId('trace').locator('summary').nth(1).click();
 });
 await shot('08-trace');
-await scene(13, 'The main rule: an LLM never decides whether a source exists. Deterministic code compares API records and sets the status.', show(ARCH));
-await scene(9, 'If an index is down, the breaker opens and other indexes take over. An outage gives “Not checked”, never “Not found”.');
-await scene(11, 'Tests cover retry, timeouts, budget, circuit breaker, prompt injection and the exact-quote rule.', show(TESTS));
-await scene(13, 'These numbers come from real runs. Raw results and the scripts are in the repository.', show(EVAL));
-await scene(8, 'CiteSentry is open source under the MIT license. Thank you for watching.', show(LINKS));
+await scene(9, 'The main rule: an LLM never decides whether a source exists. Deterministic code compares API records and sets the status.', show(ARCH));
+await scene(8, 'If an index is down, the breaker opens and other indexes take over. An outage gives “Not checked”, never “Not found”.');
+await scene(8, 'Tests cover retry, timeouts, budget, circuit breaker, prompt injection and the exact-quote rule.', show(TESTS));
+await scene(10, 'These numbers come from real runs. Raw results and the scripts are in the repository.', show(EVAL));
+await scene(6, 'CiteSentry is open source under the MIT license. Thank you for watching.', show(LINKS));
 cues.at(-1).end = Date.now() - t0;
 const video = page.video();
 await context.close();
