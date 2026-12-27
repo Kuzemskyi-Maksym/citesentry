@@ -20,6 +20,17 @@ it('takes the first configured model that the provider offers', async () => {
   expect(bodies[0]!.model).toBe('openai/gpt-oss-120b');
 });
 
+it('goes to the next model after an overload', async () => {
+  const [gemini] = llmProviders({ GEMINI_API_KEY: 'k', GEMINI_MODELS: 'busy, calm' });
+  vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
+    if (url.endsWith('/models')) return Response.json({ data: [{ id: 'models/busy' }, { id: 'models/calm' }] });
+    return JSON.parse(String(init?.body)).model === 'busy' ? new Response('', { status: 503 }) : Response.json({ choices: [{ message: { content: '{}' } }] });
+  });
+  const t = httpTransport(gemini!);
+  await expect(t.complete([], signal)).rejects.toMatchObject({ kind: 'http', retryable: true });
+  expect((await t.complete([], signal)).model).toBe('calm');
+});
+
 it('maps a rate limit to a retryable error with the pause from the server', async () => {
   vi.stubGlobal('fetch', async (url: string) => (url.endsWith('/models') ? Response.json({ data: [{ id: 'openai/gpt-oss-120b' }] }) : new Response('', { status: 429, headers: { 'retry-after': '3' } })));
   await expect(httpTransport(groq!).complete([], signal)).rejects.toMatchObject({ kind: 'rate_limit', retryable: true, retryAfterMs: 3000 });

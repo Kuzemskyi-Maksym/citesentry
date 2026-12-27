@@ -39,7 +39,7 @@ export async function withTimeout<T>(fn: (signal: AbortSignal) => Promise<T>, ms
   const guard = new Promise<never>((_, reject) => {
     timer = setTimeout(() => {
       reject(new ToolError(`Timed out after ${ms} ms`, 'timeout', true));
-      controller.abort();
+      controller.abort('timeout');
     }, ms);
     onAbort = () => {
       reject(new ToolError('Run aborted', 'aborted', false));

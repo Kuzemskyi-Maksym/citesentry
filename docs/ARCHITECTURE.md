@@ -59,7 +59,7 @@ Resolver tools: `crossref_doi`, `crossref_search`, `openalex_doi`, `openalex_sea
 | Groq | `GROQ_API_KEY` | First provider. Default model `openai/gpt-oss-120b` |
 | Gemini | `GEMINI_API_KEY` | Second provider. Default model `gemini-3.8-flash` |
 
-The LLM client calls `GET /models` of a provider and takes the first model from the configured list that is really available.
+The LLM client calls `GET /models` of a provider and takes the first model from the configured list that is really available. A model that times out or answers 5xx is put aside for five minutes, so the retry goes to the next model.
 
 ## Error handling
 

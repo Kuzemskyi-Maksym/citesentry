@@ -39,7 +39,7 @@ export function llmProviders(env: Record<string, string | undefined> = process.e
       name: 'gemini',
       baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai',
       apiKey: env.GEMINI_API_KEY?.trim() ?? '',
-      models: list(env.GEMINI_MODELS || undefined, ['gemini-3.8-flash', 'gemini-flash-latest', 'gemini-2.5-flash']),
+      models: list(env.GEMINI_MODELS || undefined, ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite']),
     },
   ];
   return all.filter((p) => p.apiKey);

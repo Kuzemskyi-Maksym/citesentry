@@ -158,7 +158,10 @@ export class LlmClient {
   }
 }
 
-const modelCache = new Map<string, { model: string; at: number }>();
+const modelCache = new Map<string, { models: string[]; at: number }>();
+/** Models that were overloaded a moment ago, with the time when they may be tried first again. */
+const restingUntil = new Map<string, number>();
+const rest = (p: ProviderConfig, model: string) => restingUntil.set(`${p.name}/${model}`, Date.now() + 300_000);
 
 export async function listModels(p: ProviderConfig, signal?: AbortSignal): Promise<string[]> {
   const res = await fetch(`${p.baseUrl}/models`, { headers: { Authorization: `Bearer ${p.apiKey}` }, signal });
@@ -167,15 +170,16 @@ export async function listModels(p: ProviderConfig, signal?: AbortSignal): Promi
   return body.data.map((m) => m.id.replace(/^models\//, ''));
 }
 
-/** Picks the first preferred model that the provider really offers. */
+/** Picks the first preferred model that the provider really offers and that did not just time out or answer 5xx. */
 async function chooseModel(p: ProviderConfig, signal: AbortSignal): Promise<string> {
-  const cached = modelCache.get(p.name);
-  if (cached && Date.now() - cached.at < 3_600_000) return cached.model;
-  const available = await listModels(p, signal);
-  const model = p.models.find((m) => available.includes(m));
-  if (!model) throw new ToolError(`${p.name}: none of the configured models is available`, 'invalid', false);
-  modelCache.set(p.name, { model, at: Date.now() });
-  return model;
+  let cached = modelCache.get(p.name);
+  if (!cached || Date.now() - cached.at >= 3_600_000) {
+    const available = await listModels(p, signal);
+    const models = p.models.filter((m) => available.includes(m));
+    if (!models.length) throw new ToolError(`${p.name}: none of the configured models is available`, 'invalid', false);
+    modelCache.set(p.name, (cached = { models, at: Date.now() }));
+  }
+  return cached.models.find((m) => (restingUntil.get(`${p.name}/${m}`) ?? 0) <= Date.now()) ?? cached.models[0]!;
 }
 
 /** Groq and Gemini through their OpenAI-compatible endpoints. */
@@ -184,7 +188,7 @@ export function httpTransport(p: ProviderConfig): Transport {
     name: p.name,
     async complete(messages, signal) {
       let res: Response;
-      let model: string;
+      let model: string | undefined;
       try {
         model = await chooseModel(p, signal);
         const reasoning = /gpt-oss|gemini/.test(model) ? { reasoning_effort: 'low' } : {};
@@ -196,9 +200,11 @@ export function httpTransport(p: ProviderConfig): Transport {
         });
       } catch (error) {
         if (error instanceof ToolError) throw error;
+        if (model && signal.reason === 'timeout') rest(p, model);
         throw new ToolError(`${p.name}: ${signal.aborted ? 'timeout' : 'network error'}`, signal.aborted ? 'timeout' : 'network', true);
       }
       if (!res.ok) {
+        if (res.status >= 500) rest(p, model);
         const after = Number(res.headers.get('retry-after'));
         if (res.status === 429) throw new ToolError(`${p.name}: rate limit`, 'rate_limit', true, after > 0 ? after * 1_000 : undefined);
         // The body may echo the request, so only the status goes to the trace.
