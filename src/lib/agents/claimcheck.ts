@@ -5,8 +5,8 @@ import { errorMessage } from '../orchestrator/resilience';
 
 const schema = z.object({
   verdict: z.enum(['supports', 'partially', 'unrelated', 'insufficient']),
-  quote: z.string().max(700).nullable().describe('One passage copied word for word from the abstract, or null'),
-  rationale: z.string().max(400).describe('One or two short sentences'),
+  quote: z.string().nullable().describe('One passage copied word for word from the abstract, or null'),
+  rationale: z.string().describe('One or two short sentences'),
 });
 
 const SYSTEM =
@@ -43,11 +43,12 @@ export async function checkClaim(sentence: CitingSentence, record: SourceRecord 
       agent: 'claim-check', taskId: `claim:${ctx.refId}`, refId: ctx.refId, signal: ctx.signal, avoid: ctx.avoid,
       system: SYSTEM, schema, data: { sentence: sentence.text, source_title: record.title, abstract: abstract.slice(0, 5_000) },
     });
-    const quote = data.quote ? locateQuote(data.quote, abstract) : undefined;
+    // The whole quote must be real. Only then a long one is cut, so it stays an exact substring.
+    const quote = data.quote ? locateQuote(data.quote, abstract)?.slice(0, 700) : undefined;
     if ((data.verdict === 'supports' || data.verdict === 'partially') && !quote) {
       return { ...base, model, verdict: 'insufficient', rationale: 'The model gave no passage that exists in the abstract, so its verdict was discarded.' };
     }
-    return { ...base, model, verdict: data.verdict, quote, rationale: data.rationale };
+    return { ...base, model, verdict: data.verdict, quote, rationale: data.rationale.slice(0, 400) };
   } catch (error) {
     return { ...base, verdict: 'insufficient', rationale: `The check could not be completed (${errorMessage(error)}).` };
   }

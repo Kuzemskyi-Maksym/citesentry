@@ -14,6 +14,8 @@
 
 Models are used only if keys are set. They never decide whether a source exists. The published evaluation numbers come from runs without an LLM.
 
+During development the LLM steps were also run on the demo document with a local open model (`qwen3:4b-instruct` in Ollama). That was a check that the steps work, not a measurement of quality. The local model is not part of the product.
+
 ## Checked by me
 
 To be filled in by the author. Only things that were really checked are ticked.

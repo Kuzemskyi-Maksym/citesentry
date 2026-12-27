@@ -55,6 +55,13 @@ describe('evidence quote', () => {
     expect(invented).toMatchObject({ verdict: 'insufficient' });
     expect(invented.quote).toBeUndefined();
   });
+  it('cuts a long quote but keeps it exact', async () => {
+    const long = `${abstract} ${'Every further word is part of the same abstract. '.repeat(20)}`.trim();
+    const res = await checkClaim(sentence, record({ abstract: long }), client([fakeLlm(() => JSON.stringify({ verdict: 'supports', quote: long, rationale: 'ok' }))]), { refId: 'r1' });
+    expect(res.verdict).toBe('supports');
+    expect(res.quote).toHaveLength(700);
+    expect(long).toContain(res.quote);
+  });
   it('does not call the model without an abstract', async () => {
     const model = fakeLlm(() => '{}');
     const res = await checkClaim(sentence, record(), client([model]), { refId: 'r1' });

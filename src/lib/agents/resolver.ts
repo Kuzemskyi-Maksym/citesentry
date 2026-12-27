@@ -50,16 +50,15 @@ export function nextByRule(p: ParsedRef, raw: string, attempts: SearchAttempt[],
   return steps.find((s) => !tried.has(s.tool));
 }
 
-const choice = z.object({
-  tool: z.enum(SEARCH_TOOLS),
-  query: z.string().min(3).max(300),
-  reason: z.string().max(200),
-});
+/** Only tools that are switched on are offered. The reason is cut in code: its length is no ground for a repair call. */
+const choiceSchema = (tools: readonly SearchTool[]) =>
+  z.object({ tool: z.enum(tools), query: z.string().min(3).max(300), reason: z.string().describe('One short sentence') });
 
-const SYSTEM =
+const systemPrompt = (semanticScholar: boolean) =>
   'You look for one cited work in bibliographic indexes. Previous searches did not find it. Choose the next tool and a query. ' +
   'crossref_search: full bibliographic string, best for journals and conferences. openalex_search: words of the title only, best for wide coverage. ' +
-  'arxiv_search: title only, for preprints in physics, mathematics and computer science. semanticscholar_search: title only. ' +
+  'arxiv_search: title only, for preprints in physics, mathematics and computer science. ' +
+  (semanticScholar ? 'semanticscholar_search: title only. ' : '') +
   'Do not repeat a search that was already made. Fix obvious typos or drop doubtful words in the query. ' +
   'You do not decide whether the work exists.';
 
@@ -70,7 +69,8 @@ export function hasSearchFloor(attempts: SearchAttempt[]): boolean {
 }
 
 export async function resolve(ref: RawRef, parsed: ParsedRef, deps: ResolverDeps, opts: { signal?: AbortSignal; relaxed?: boolean } = {}): Promise<Resolution> {
-  const { sources, llm, trace, semanticScholar } = deps;
+  const { sources, llm, trace, semanticScholar = false } = deps;
+  const choice = choiceSchema(SEARCH_TOOLS.filter((t) => semanticScholar || t !== 'semanticscholar_search'));
   const ctx = { agent: 'resolver', taskId: `resolve:${ref.id}`, refId: ref.id };
   const attempts: SearchAttempt[] = [];
   const out: Resolution = { attempts };
@@ -112,7 +112,7 @@ export async function resolve(ref: RawRef, parsed: ParsedRef, deps: ResolverDeps
     if (!llm.enabled || !searches.length || rule.tool === 'doi_lookup' || rule.tool === 'arxiv_id' || opts.relaxed) return rule;
     try {
       const { data } = await llm.structured({
-        ...ctx, system: SYSTEM, schema: choice, signal: opts.signal,
+        ...ctx, system: systemPrompt(semanticScholar), schema: choice, signal: opts.signal,
         data: {
           citation: ref.raw,
           fields: { authors: parsed.authors.slice(0, 5), title: parsed.title, year: parsed.year, venue: parsed.venue },
@@ -120,12 +120,12 @@ export async function resolve(ref: RawRef, parsed: ParsedRef, deps: ResolverDeps
         },
       });
       const repeated = attempts.some((a) => a.tool === data.tool && a.query.toLowerCase() === data.query.toLowerCase());
-      if (repeated || (data.tool === 'semanticscholar_search' && !semanticScholar)) return rule;
+      if (repeated) return rule;
       // The search floor has priority over the model's preference when steps are running out.
       const left = LIMITS.maxResolverSteps - searches.length;
       const same = searches.some((a) => a.tool === data.tool);
       if (same && !hasSearchFloor(attempts) && left <= 1) return rule;
-      return { ...data, chosenBy: 'llm' };
+      return { ...data, reason: data.reason.slice(0, 200), chosenBy: 'llm' };
     } catch {
       return rule;
     }

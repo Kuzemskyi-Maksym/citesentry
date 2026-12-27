@@ -72,6 +72,15 @@ describe('pipeline with an LLM', () => {
     expect(fake!.status).toBe('not_found');
     expect(report.stats.llmCalls).toBeGreaterThan(0);
   });
+  it('accepts long explanations without a repair call and does not offer a disabled tool', async () => {
+    const long = 'word '.repeat(150);
+    const llm = model({ claim: { ...support, rationale: long }, tool: { tool: 'openalex_search', query: 'sepsis transformers', reason: long } });
+    const { report } = await run(text, { transports: [llm] });
+    expect(report.refs[0]!.claims[0]!.verdict).toBe('supports');
+    expect(report.refs[1]!.attempts.find((a) => a.chosenBy === 'llm')!.reason).toHaveLength(200);
+    expect(llm.seen.flat().some((m) => m.content.includes('not valid'))).toBe(false);
+    expect(llm.seen.flat().some((m) => m.content.includes('semanticscholar'))).toBe(false);
+  });
   it('survives a model that returns garbage', async () => {
     const { report } = await run(text, { transports: [fakeLlm(() => 'sorry')] });
     expect(report.refs.map((r) => r.status)).toEqual(['verified', 'not_found']);
