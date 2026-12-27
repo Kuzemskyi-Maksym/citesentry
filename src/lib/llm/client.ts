@@ -1,3 +1,4 @@
+import { LRUCache } from 'lru-cache';
 import { z } from 'zod';
 import type { ProviderConfig } from '../config';
 import { Budget, CircuitBreaker, RateLimiter, ToolError, errorMessage, withRetry, withTimeout } from '../orchestrator/resilience';
@@ -49,6 +50,10 @@ export function extractJson(text: string): unknown {
   return JSON.parse(body.slice(start, end + 1));
 }
 
+/** Answers for the public demo document only. Text of users is never kept. */
+export type AnswerCache = LRUCache<string, StructuredResult<object>>;
+export const demoAnswers: AnswerCache = new LRUCache({ max: 200, ttl: 24 * 3_600_000 });
+
 const limiters = new Map<string, RateLimiter>();
 
 export class LlmClient {
@@ -59,7 +64,7 @@ export class LlmClient {
     private readonly transports: Transport[],
     private readonly budget: Budget,
     private readonly trace: Trace,
-    private readonly o: { timeoutMs?: number; retryBaseMs?: number; gapMs?: number } = {},
+    private readonly o: { timeoutMs?: number; retryBaseMs?: number; gapMs?: number; answers?: AnswerCache } = {},
   ) {
     for (const t of transports) {
       this.breakers.set(t.name, new CircuitBreaker(t.name, 3, 30_000, (state, name) => {
@@ -91,11 +96,20 @@ export class LlmClient {
       { role: 'system', content: `${req.system}\n\n${DATA_RULE}\n\nAnswer with one JSON object that matches this JSON Schema, without any other text:\n${shape}` },
       { role: 'user', content: asData(req.data) },
     ];
+    const key = JSON.stringify([req.avoid, messages]);
+    const known = this.o.answers?.get(key);
+    if (known) {
+      this.usedModels.add(known.model);
+      this.trace.emit({ type: 'llm_call', agent: req.agent, taskId: req.taskId, refId: req.refId, tool: known.provider, status: 'ok', durationMs: 0, message: `${known.model} (cache)`, input: req.data, output: known.data });
+      return known as StructuredResult<T>;
+    }
     const order = [...this.transports].sort((a, b) => Number(a.name === req.avoid) - Number(b.name === req.avoid));
     let last: unknown;
     for (const transport of order) {
       try {
-        return await this.ask(transport, messages, req);
+        const result = await this.ask(transport, messages, req);
+        this.o.answers?.set(key, result as StructuredResult<object>);
+        return result;
       } catch (error) {
         last = error;
         if (error instanceof ToolError && (error.kind === 'budget' || error.kind === 'aborted')) break;
@@ -159,9 +173,12 @@ export class LlmClient {
 }
 
 const modelCache = new Map<string, { models: string[]; at: number }>();
-/** Models that were overloaded a moment ago, with the time when they may be tried first again. */
+/** Models that were overloaded or rate limited a moment ago, with the time when they may be used again. */
 const restingUntil = new Map<string, number>();
-const rest = (p: ProviderConfig, model: string) => restingUntil.set(`${p.name}/${model}`, Date.now() + 300_000);
+const rest = (p: ProviderConfig, model: string, ms = 300_000) => restingUntil.set(`${p.name}/${model}`, Date.now() + ms);
+const restLeft = (p: ProviderConfig, model: string) => Math.max(0, (restingUntil.get(`${p.name}/${model}`) ?? 0) - Date.now());
+/** The first model that is free now, otherwise the one that is free soonest. */
+const soonest = (p: ProviderConfig, models: string[]) => models.reduce((best, m) => (restLeft(p, m) < restLeft(p, best) ? m : best));
 
 export async function listModels(p: ProviderConfig, signal?: AbortSignal): Promise<string[]> {
   const res = await fetch(`${p.baseUrl}/models`, { headers: { Authorization: `Bearer ${p.apiKey}` }, signal });
@@ -179,7 +196,7 @@ async function chooseModel(p: ProviderConfig, signal: AbortSignal): Promise<stri
     if (!models.length) throw new ToolError(`${p.name}: none of the configured models is available`, 'invalid', false);
     modelCache.set(p.name, (cached = { models, at: Date.now() }));
   }
-  return cached.models.find((m) => (restingUntil.get(`${p.name}/${m}`) ?? 0) <= Date.now()) ?? cached.models[0]!;
+  return soonest(p, cached.models);
 }
 
 /** Groq and Gemini through their OpenAI-compatible endpoints. */
@@ -206,7 +223,13 @@ export function httpTransport(p: ProviderConfig): Transport {
       if (!res.ok) {
         if (res.status >= 500) rest(p, model);
         const after = Number(res.headers.get('retry-after'));
-        if (res.status === 429) throw new ToolError(`${p.name}: rate limit`, 'rate_limit', true, after > 0 ? after * 1_000 : undefined);
+        if (res.status === 429) {
+          // Limits are counted per model, so another model of the provider can usually answer at once.
+          rest(p, model, after > 0 ? after * 1_000 : 5_000);
+          const models = modelCache.get(p.name)?.models ?? [model];
+          const wait = Math.ceil(restLeft(p, soonest(p, models)) / 1_000) * 1_000;
+          throw new ToolError(`${p.name}: rate limit (${model})`, 'rate_limit', true, wait || 1);
+        }
         // The body may echo the request, so only the status goes to the trace.
         throw new ToolError(`${p.name}: HTTP ${res.status} (${model})`, 'http', res.status >= 500);
       }

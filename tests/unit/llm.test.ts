@@ -1,7 +1,8 @@
+import { LRUCache } from 'lru-cache';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { locateQuote, checkClaim } from '@/lib/agents/claimcheck';
-import { LlmClient } from '@/lib/llm/client';
+import { LlmClient, type AnswerCache } from '@/lib/llm/client';
 import { Budget, ToolError } from '@/lib/orchestrator/resilience';
 import { Trace } from '@/lib/orchestrator/trace';
 import { fakeLlm, record } from '../helpers';
@@ -34,6 +35,18 @@ describe('structured output', () => {
     const broken = fakeLlm(() => new ToolError('HTTP 503', 'http', true));
     await expect(ask(client([broken]))).rejects.toThrow('503');
     expect(broken.seen).toHaveLength(2);
+  });
+  it('repeats an answer from the cache only when a cache is given, and marks it in the trace', async () => {
+    const model = fakeLlm(() => '{"answer": 4}');
+    const answers: AnswerCache = new LRUCache({ max: 5 });
+    const trace = new Trace();
+    const cached = () => new LlmClient([model], new Budget(10, 10_000), trace, { gapMs: 0, answers });
+    await ask(cached());
+    expect((await ask(cached())).data).toEqual({ answer: 4 });
+    expect(model.seen).toHaveLength(1);
+    expect(trace.events.at(-1)!.message).toContain('(cache)');
+    await ask(client([model]));
+    expect(model.seen).toHaveLength(2);
   });
   it('stops at the budget', async () => {
     const llm = client([fakeLlm(() => '{"answer": 1}')], new Budget(1, 10_000));

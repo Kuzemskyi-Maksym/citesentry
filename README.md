@@ -49,10 +49,10 @@ The Extractor, the Resolver and the Claim check can use an LLM. The Planner, the
 1. **An LLM never decides whether a source exists.** [`verifier.ts`](src/lib/verify/verifier.ts) compares API records with the citation: fuzzy titles (token similarity with Jaro–Winkler), surnames with Ukrainian–Latin transliteration, year ±1, journal abbreviations. The LLM may split a messy string, choose the next search and judge a claim.
 2. **Every verdict has evidence.** Each search keeps its API request. A positive claim verdict needs a quote that is an exact substring of the abstract. Code checks this and drops the verdict otherwise.
 3. **Graceful degradation.** Without an LLM the parser uses rules, the Resolver follows a fixed order, the claim check is off, and the page says so. If an index is down, the others are used. "Not found" needs answers from two indexes, so an outage never looks like a fabrication.
-4. **Cache and idempotency.** Equal requests are joined while in flight and cached in an LRU with a TTL. One DOI is fetched once per run.
+4. **Cache and idempotency.** Equal requests are joined while in flight and cached in an LRU with a TTL. One DOI is fetched once per run. Model answers are cached only for the built-in demo document, and the trace marks them as `cache`.
 5. **Observability.** Every task, tool call, model answer and decision is a trace event, streamed over SSE. The Trace viewer shows input, output, duration and attempts, and exports JSON.
 6. **Prompt injection.** Document text goes to a model only as escaped JSON data. Sentences that give orders to an AI are never sent, and the report shows a warning. The structure is the main defence: no model output can set a status.
-7. **Limits.** 10 MB per file, 150 references per run, a rate limit per IP, an LLM budget per run, a run deadline. PDF and DOCX files are parsed in the browser and never uploaded. Nothing is stored on the server after the answer, except the cache of public API responses.
+7. **Limits.** 10 MB per file, 150 references per run, a rate limit per IP, an LLM budget per run, a run deadline. PDF and DOCX files are parsed in the browser and never uploaded. Nothing is stored on the server after the answer, except the cache of public API responses and of model answers about the demo document.
 
 Details, including error handling, are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -117,6 +117,7 @@ npm run eval                          # live evaluation; add -- --holdout for th
 - Titles deposited in capitals are turned into sentence case, so proper names in them lose the capital letter.
 - Scanned PDFs without a text layer and complex two-column layouts may not be parsed well.
 - The rate limit and the cache live in the memory of one server instance.
+- The live site uses free model quotas. When several runs start within a minute, a run may take up to two minutes, and some claim checks may end as "not enough evidence". Statuses do not depend on this.
 - OpenAlex has a small free daily search quota per IP without a key. When it is used up, Crossref and arXiv remain.
 
 ## Third-party components

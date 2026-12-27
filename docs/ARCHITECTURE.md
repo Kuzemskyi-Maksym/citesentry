@@ -59,14 +59,14 @@ Resolver tools: `crossref_doi`, `crossref_search`, `openalex_doi`, `openalex_sea
 | Groq | `GROQ_API_KEY` | First provider. Default model `openai/gpt-oss-120b` |
 | Gemini | `GEMINI_API_KEY` | Second provider. Default model `gemini-3.8-flash` |
 
-The LLM client calls `GET /models` of a provider and takes the first model from the configured list that is really available. A model that times out or answers 5xx is put aside for five minutes, so the retry goes to the next model.
+The LLM client calls `GET /models` of a provider and takes the first model from the configured list that is really available. A model that times out or answers 5xx is put aside for five minutes, so the retry goes to the next model. Answers about the built-in demo document are cached per instance for a day, because free model quotas are small. Answers about user documents are never cached.
 
 ## Error handling
 
 | Problem | Reaction |
 | --- | --- |
 | Timeout, network error, 5xx, 429 | Up to 3 attempts, exponential backoff with jitter. `Retry-After` is respected; if it is too long, the step falls back at once |
-| 429 from a model provider | All waiting calls to that provider pause for the announced time, up to 5 attempts, then the other provider |
+| 429 from a model provider | The next configured model of that provider is used, because limits are counted per model. If all are limited, the waiting calls pause for the announced time. Up to 5 attempts, then the other provider |
 | Four failures in a row | The circuit breaker of that index opens for 20 s, then lets one probe through |
 | OpenAlex quota used up | The breaker opens at once |
 | Wrong JSON from a model | One repair prompt with the schema error, then the other provider, then the deterministic fallback |

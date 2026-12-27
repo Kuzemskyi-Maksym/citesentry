@@ -20,6 +20,22 @@ it('takes the first configured model that the provider offers', async () => {
   expect(bodies[0]!.model).toBe('openai/gpt-oss-120b');
 });
 
+it('goes to the next model at once when one model is rate limited, and waits when all are', async () => {
+  const [p] = llmProviders({ GROQ_API_KEY: 'k', GROQ_MODELS: 'openai/gpt-oss-120b, spare' });
+  vi.resetModules();
+  const fresh = await import('@/lib/llm/client');
+  const limited = new Set(['openai/gpt-oss-120b']);
+  vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
+    if (url.endsWith('/models')) return Response.json({ data: [{ id: 'openai/gpt-oss-120b' }, { id: 'spare' }] });
+    return limited.has(JSON.parse(String(init?.body)).model) ? new Response('', { status: 429, headers: { 'retry-after': '7' } }) : Response.json({ choices: [{ message: { content: '{}' } }] });
+  });
+  const t = fresh.httpTransport(p!);
+  await expect(t.complete([], signal)).rejects.toMatchObject({ kind: 'rate_limit', retryAfterMs: 1 });
+  expect((await t.complete([], signal)).model).toBe('spare');
+  limited.add('spare');
+  await expect(t.complete([], signal)).rejects.toMatchObject({ kind: 'rate_limit', retryAfterMs: 7000 });
+});
+
 it('goes to the next model after an overload', async () => {
   const [gemini] = llmProviders({ GEMINI_API_KEY: 'k', GEMINI_MODELS: 'busy, calm' });
   vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {

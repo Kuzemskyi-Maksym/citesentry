@@ -1,7 +1,8 @@
 import { LIMITS, llmProviders } from './config';
 import type { CitingSentence, DocFormat, Integrity, ParsedRef, RawRef, RefReport, Report, Resolution, TraceEvent } from './types';
 import { ingest } from './ingest';
-import { LlmClient, httpTransport, type Transport } from './llm/client';
+import { DEMO_TEXT } from './demo';
+import { LlmClient, demoAnswers, httpTransport, type Transport } from './llm/client';
 import { Budget, errorMessage } from './orchestrator/resilience';
 import { runDag, type Task } from './orchestrator/dag';
 import { Trace } from './orchestrator/trace';
@@ -52,7 +53,10 @@ export async function runCheck(o: RunOptions): Promise<{ report: Report; trace: 
   const signal = o.signal ? AbortSignal.any([deadline, o.signal]) : deadline;
   const http = new HttpClient({ fetch: o.fetch, trace, signal, mailto: env.CROSSREF_MAILTO, shared: o.shared, retryBaseMs: o.retryBaseMs });
   const budget = new Budget(o.budget?.calls ?? LIMITS.maxLlmCalls, o.budget?.tokens ?? LIMITS.maxLlmTokens, () => trace.notice({ code: 'budget_exhausted', detail: 'LLM' }));
-  const llm = new LlmClient(o.transports ?? llmProviders(env).map(httpTransport), budget, trace, { retryBaseMs: o.retryBaseMs });
+  const llm = new LlmClient(o.transports ?? llmProviders(env).map(httpTransport), budget, trace, {
+    retryBaseMs: o.retryBaseMs,
+    answers: o.shared !== false && o.text.trim() === DEMO_TEXT.trim() ? demoAnswers : undefined,
+  });
   if (!llm.enabled) trace.notice({ code: 'llm_disabled', detail: '' });
 
   const deps: ResolverDeps = { sources: new Sources(http, { openalexKey: env.OPENALEX_API_KEY }), llm, trace, semanticScholar: env.SEMANTIC_SCHOLAR === '1' };
